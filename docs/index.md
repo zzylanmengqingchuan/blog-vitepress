@@ -14,9 +14,6 @@ hero:
     - theme: brand
       text: 🌈 关于作者 →
       link: /about
-    - theme: alt
-      text: 🎉 🚀 博客网站源码
-      link: https://github.com/zzylanmengqingchuan
 
 features:
   - icon: 🤖

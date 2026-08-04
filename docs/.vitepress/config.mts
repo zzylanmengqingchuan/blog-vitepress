@@ -12,7 +12,7 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   // GitHub Pages 项目页部署路径；改仓库名或改用自定义域名时同步修改
-  base: '/blog/',
+  base: '/blog-vitepress/',
 
   head: [
     ['meta', { name: 'author', content: '阿川' }],
