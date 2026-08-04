@@ -1,0 +1,144 @@
+/**
+ * 阿川 Blog 自定义主题样式
+ * 主要覆盖：品牌色（紫蓝渐变）、暗色背景、Hero 圆形头像光晕、
+ * 渐变胶囊按钮、彩色圆形分类卡片图标
+ */
+
+/* ========== 品牌色：紫蓝 ========== */
+:root {
+  --vp-c-brand-1: #646cff;
+  --vp-c-brand-2: #747bff;
+  --vp-c-brand-3: #535bf2;
+  --vp-c-brand-soft: rgba(100, 108, 255, 0.14);
+
+  /* Hero 大标题渐变（紫 → 蓝） */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #bd34fe 30%,
+    #41d1ff
+  );
+
+  /* Hero 头像背后的彩色光晕 */
+  --vp-home-hero-image-background-image: linear-gradient(
+    -45deg,
+    #bd34fe 50%,
+    #41d1ff 50%
+  );
+  --vp-home-hero-image-filter: blur(72px);
+}
+
+/* ========== 暗色主题：接近参考图的深黑蓝 ========== */
+:root.dark {
+  --vp-c-bg: #0d0e17;
+  --vp-c-bg-alt: #12131f;
+  --vp-c-bg-elv: #161827;
+  --vp-c-bg-soft: #161827;
+}
+
+/* ========== 顶部导航 ========== */
+.VPNavBar .title {
+  font-weight: 700;
+}
+
+.VPNavBar .logo {
+  border-radius: 50%;
+}
+
+/* ========== 首页 Hero ========== */
+.VPHero .image-bg {
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+.VPHero .image-src {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 渐变填充胶囊按钮（关于作者） */
+.VPHero .VPButton.brand {
+  background: linear-gradient(120deg, #646cff, #a855f7);
+  border-color: transparent;
+  color: #fff;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.VPHero .VPButton.brand:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* 描边胶囊按钮（博客网站源码） */
+.VPHero .VPButton.alt {
+  background: transparent;
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  transition: background-color 0.25s, transform 0.25s;
+}
+
+.VPHero .VPButton.alt:hover {
+  background: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+
+/* ========== 首页分类卡片 ========== */
+.VPFeatures .VPFeature {
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.VPFeatures .VPFeature:hover {
+  transform: translateY(-4px);
+}
+
+/* 彩色圆形图标底 */
+.VPFeatures .VPFeature .icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 24px;
+  margin-bottom: 20px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+/* 四张卡片四种主题色（紫 / 橙 / 蓝 / 绿） */
+.VPFeatures .items .item:nth-child(4n + 1) .icon {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(99, 102, 241, 0.28));
+}
+
+.VPFeatures .items .item:nth-child(4n + 2) .icon {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.2), rgba(244, 63, 94, 0.26));
+}
+
+.VPFeatures .items .item:nth-child(4n + 3) .icon {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(59, 130, 246, 0.28));
+}
+
+.VPFeatures .items .item:nth-child(4n + 4) .icon {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(34, 197, 94, 0.26));
+}
+
+/* ========== 移动端微调 ========== */
+@media (max-width: 640px) {
+  .VPHero .image {
+    margin-bottom: 24px;
+  }
+
+  .VPHero .VPButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .VPHero .actions {
+    width: 100%;
+  }
+
+  .VPHero .action {
+    width: 100%;
+  }
+}
